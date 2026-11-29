@@ -33,7 +33,9 @@ _default_projects_dir = Path.home() / ".claude" / "projects"
 
 # Corti models are priced from the ai-gateway-operator's modelprofile cost
 # metadata (config/services/ai-gateway-operator/base/values.yaml in
-# ~/corti/deployments), not the Anthropic page. corti-s1-beta moved to the
+# ~/corti/deployments), cross-checkable against
+# `npx @corti/cli models list --experimental --json`, not the Anthropic
+# page. corti-s1-beta moved to the
 # 20260928 GLM-5.3-Flash backend (same cost); the alphas are the same backend in
 # NVFP4 on B300 with a 1M context. corti-s1-tiny and corti-s1-tiny-instant are
 # deliberately absent: unpriced upstream, so they surface the warning. The
@@ -46,8 +48,6 @@ _BASE_PRICING: dict[str, tuple[float, float]] = {
     "corti-s1-ultra": (2.0, 8.0),
     "corti-s1-instant-alpha": (2.0, 8.0),
     "corti-s1-alpha": (2.0, 8.0),
-    "corti-s1-instant-alpha": (2.0, 8.0),
-    "corti-s1-alpha": (2.0, 8.0),
     "corti-s1-mini-instant-beta": (1.0, 4.0),
     "corti-s1-mini-beta": (1.0, 4.0),
     "corti-s1-mini-instant": (1.0, 4.0),
@@ -57,6 +57,12 @@ _BASE_PRICING: dict[str, tuple[float, float]] = {
     "corti-s1-beta": (2.0, 8.0),
     "corti-s1": (2.0, 8.0),
     "corti-s1-embedding": (0.03, 0.0),
+    # Served through the Corti gateway, priced from the gateway's own cost
+    # metadata (npx @corti/cli models list --experimental --json).
+    "glm-5.3": (1.0, 4.0),
+    "qwen3.8-27b": (0.5, 2.0),
+    "claude-fable-5-2": (8.0, 40.0),
+    "claude-mythos-5-2": (8.0, 40.0),
     "claude-fable-5-1": (10.0, 50.0),
     "claude-mythos-5-1": (10.0, 50.0),
     "claude-fable-5": (10.0, 50.0),
@@ -72,12 +78,17 @@ _BASE_PRICING: dict[str, tuple[float, float]] = {
     "claude-sonnet-5": (2.0, 10.0),
     "claude-sonnet-4-6": (3.0, 15.0),
     "claude-sonnet-4-5": (3.0, 15.0),
+    # Haiku 5.5 tiers at $0.50/$2.50 beyond a 100K prompt; the flat table can
+    # only carry the ≤100K rate, so longer prompts underprice slightly.
+    "claude-haiku-5-5": (0.10, 0.50),
     "claude-haiku-4-5": (1.0, 5.0),
 }
 
-# 5.5 pricing: https://platform.claude.com/docs/en/about-claude/pricing —
-# Opus 5.5 drops to $4/$20 with cache hits at 0.05x; Fable/Mythos 5.1 at
-# $10/$50 with hits at 0.025x. Sonnet 5's $2/$10 became standard price.
+# 5.x pricing: https://platform.claude.com/docs/en/about-claude/pricing —
+# Fable/Mythos 5.2 dropped to $8/$40 with hits at 0.025x and a $16/$80 fast
+# tier; Opus 5.5 is $4/$20 with hits at 0.05x; Fable/Mythos 5.1 stay at
+# $10/$50 with hits at 0.025x. Sonnet 5.5 prices like Sonnet 5 but with
+# $0.10 cache hits; Sonnet 5's $2/$10 became standard price.
 
 # Fallback for unknown models — current Opus base. The ⚠ indicator fires when
 # this path is taken, so the guess is visible rather than silent.
@@ -87,10 +98,13 @@ _FALLBACK_BASE = _BASE_PRICING["claude-opus-5"]
 # million; caching multipliers stack on top of these. Models absent here have no
 # fast tier and bill at standard base.
 _FAST_PRICING: dict[str, tuple[float, float]] = {
+    "claude-fable-5-2": (16.0, 80.0),
+    "claude-mythos-5-2": (16.0, 80.0),
     "claude-opus-5-5": (8.0, 40.0),
     "claude-opus-5": (10.0, 50.0),
+    # 4.8 and 4.7 fast modes were withdrawn; kept so older sessions still
+    # price correctly.
     "claude-opus-4-8": (10.0, 50.0),
-    # 4.7 fast mode was withdrawn; kept so older sessions still price correctly.
     "claude-opus-4-7": (30.0, 150.0),
 }
 
@@ -102,9 +116,12 @@ _CACHE_1H_MULT = 2.00  # 1-hour cache write (Claude Code's default tier)
 # Newer models price cache hits below the standard 0.10x (pricing-table
 # footnotes). Absent here → _CACHE_READ_MULT.
 _CACHE_READ_MULTS: dict[str, float] = {
+    "claude-fable-5-2": 0.025,
+    "claude-mythos-5-2": 0.025,
     "claude-fable-5-1": 0.025,
     "claude-mythos-5-1": 0.025,
     "claude-opus-5-5": 0.05,
+    "claude-sonnet-5-5": 0.05,
 }
 
 # US data residency applies a 1.1x multiplier to every token category. It is set
