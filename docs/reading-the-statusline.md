@@ -26,7 +26,7 @@ the directory is named after the branch, so the two would say the same thing.
 | `$4.2` | What this session has cost so far. |
 | `◷ ══─── 1:22` | How long the session has been open (wall clock). |
 | `◉ ══─── 13m` | How much of that was spent waiting on Claude. |
-| `Opus 5  ●●● high` | The model in orange, and a three-dot meter for its reasoning effort. Corti models render in their brand lime instead. |
+| `Opus 5  ●●●○○ high` | The model in orange, and a five-dot meter for its reasoning effort, from `●○○○○ low` to `●●●●● max`. Corti models render in their brand lime instead. |
 | `work` | Your label for this account, in orange. Off unless you set one. |
 | `◷ 14:07` | When Claude last replied. |
 
@@ -69,7 +69,7 @@ statusline is showing a warning" and it will handle it. More in
 | `[fix-bug]` | Worktree name, when the session runs in one. Shown only when it differs from the branch. |
 | `✓ #1234` | The current branch's PR, with its review state. Clickable to open the PR. |
 | `Σ $19.1·day` | Everything you've spent today, across all projects. |
-| `Σ $284.0·mo` | Same, for the last 30 days. Set by `cost_window`: 30 days, 7 days, or your billing period. |
+| `Σ $284.0·mo` | Same, for the last 30 days. Set by `cost_window`: 30 days, 7 days, or your billing period (which needs `billing_start` or `billing_day`). |
 | `↑ 3` | Your checkout is 3 commits behind its upstream. Only for git installs, and only as current as your last `git fetch` — the statusline never fetches. |
 
 ### PR review state

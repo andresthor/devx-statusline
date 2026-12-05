@@ -24,7 +24,8 @@
 - **Works on plans without published usage limits**: falls back to wall-clock
   and API-time bars for the session
 - **Per-account labels** and **PR and worktree awareness** on line 2
-- **Never raises**: a malformed payload drops one element, not your statusline
+- **Never raises**: a malformed payload drops one element instead of replacing
+  your statusline with a traceback
 - **Python 3.11+, standard library only**: no dependencies, no build step, no
   Nerd Font
 
