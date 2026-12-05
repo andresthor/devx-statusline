@@ -6,8 +6,10 @@ prices. Nothing leaves your machine, and nothing is sent to Anthropic or
 anywhere else — no network calls, ever.
 
 Pricing is per model. Cache rates are derived automatically from each model's
-base input rate, so the price table only lists base input and output prices.
-Models with a fast-mode tier have a second, separate table of fast rates.
+base input rate by fixed multipliers, so the price table only lists base input
+and output prices. A few newer models price cache hits lower, and carry their
+own cache-read multiplier. Models with a fast-mode tier have a second, separate
+table of fast rates.
 
 There are three cost horizons: this session (line 1), today, and a rolling
 30-day, 7-day, or billing-period window (line 2). Pick the window with

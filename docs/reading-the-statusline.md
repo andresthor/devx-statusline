@@ -1,7 +1,7 @@
 # Reading the statusline
 
 ```
-  18% ◼◼◼◼◻◻ ◻◻◻◻ 185k/1M  12t $4.2  ◷ ══─── 1:22 • ◉ ══─── 13m • Opus 5 high  work  ◷ 14:07
+  18% ◼◼◼◼◻◻ ◻◻◻◻ 185k/1M  12t $4.2  ◷ ══─── 1:22 • ◉ ══─── 13m • Opus 5 ●●●○○ high  work  ◷ 14:07
   ~/projects/my-app  ⎇ main • Σ $19.1·day • Σ $284.0·mo
 ```
 

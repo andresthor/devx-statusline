@@ -7,7 +7,7 @@
 </p>
 
 ```
-  18% ◼◼◼◼◻◻ ◻◻◻◻ 185k/1M  12t $4.2  ◷ ══─── 1:22 • ◉ ══─── 13m • Opus 5 high  work  ◷ 14:07
+  18% ◼◼◼◼◻◻ ◻◻◻◻ 185k/1M  12t $4.2  ◷ ══─── 1:22 • ◉ ══─── 13m • Opus 5 ●●●○○ high  work  ◷ 14:07
   ~/projects/my-app  ⎇ main • Σ $19.1·day • Σ $284.0·mo
 ```
 
@@ -23,7 +23,7 @@
 - **Per-model pricing**: a `⚠` appears when a model isn't in the table yet
 - **Works on plans without published usage limits**: falls back to wall-clock
   and API-time bars for the session
-- **Per-account labels** and **PR and worktree awareness** on line 2
+- **Per-account labels** on line 1, and **PR and worktree awareness** on line 2
 - **Never raises**: a malformed payload drops one element instead of replacing
   your statusline with a traceback
 - **Python 3.11+, standard library only**: no dependencies, no build step, no
