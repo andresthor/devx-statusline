@@ -67,6 +67,7 @@ _BASE_PRICING: dict[str, tuple[float, float]] = {
     "claude-mythos-5-1": (10.0, 50.0),
     "claude-fable-5": (10.0, 50.0),
     "claude-mythos-5": (10.0, 50.0),
+    "claude-opus-5-6": (4.0, 20.0),
     "claude-opus-5-5": (4.0, 20.0),
     "claude-opus-5": (5.0, 25.0),
     "claude-opus-4-8": (5.0, 25.0),
@@ -74,6 +75,7 @@ _BASE_PRICING: dict[str, tuple[float, float]] = {
     "claude-opus-4-6": (5.0, 25.0),
     "claude-opus-4-5": (5.0, 25.0),
     "claude-opus-4-1": (15.0, 75.0),
+    "claude-sonnet-5-6": (2.0, 10.0),
     "claude-sonnet-5-5": (2.0, 10.0),
     "claude-sonnet-5": (2.0, 10.0),
     "claude-sonnet-4-6": (3.0, 15.0),
@@ -86,9 +88,10 @@ _BASE_PRICING: dict[str, tuple[float, float]] = {
 
 # 5.x pricing: https://platform.claude.com/docs/en/about-claude/pricing —
 # Fable/Mythos 5.2 dropped to $8/$40 with hits at 0.025x and a $16/$80 fast
-# tier; Opus 5.5 is $4/$20 with hits at 0.05x; Fable/Mythos 5.1 stay at
-# $10/$50 with hits at 0.025x. Sonnet 5.5 prices like Sonnet 5 but with
-# $0.10 cache hits; Sonnet 5's $2/$10 became standard price.
+# tier; Opus 5.6 and 5.5 are $4/$20 with hits at 0.05x and an $8/$40 fast
+# tier; Fable/Mythos 5.1 stay at $10/$50 with hits at 0.025x. Sonnet 5.6 and
+# 5.5 price like Sonnet 5 but with $0.10 cache hits; Sonnet 5's $2/$10 became
+# standard price.
 
 # Fallback for unknown models — current Opus base. The ⚠ indicator fires when
 # this path is taken, so the guess is visible rather than silent.
@@ -100,6 +103,7 @@ _FALLBACK_BASE = _BASE_PRICING["claude-opus-5"]
 _FAST_PRICING: dict[str, tuple[float, float]] = {
     "claude-fable-5-2": (16.0, 80.0),
     "claude-mythos-5-2": (16.0, 80.0),
+    "claude-opus-5-6": (8.0, 40.0),
     "claude-opus-5-5": (8.0, 40.0),
     "claude-opus-5": (10.0, 50.0),
     # 4.8 and 4.7 fast modes were withdrawn; kept so older sessions still
@@ -120,7 +124,9 @@ _CACHE_READ_MULTS: dict[str, float] = {
     "claude-mythos-5-2": 0.025,
     "claude-fable-5-1": 0.025,
     "claude-mythos-5-1": 0.025,
+    "claude-opus-5-6": 0.05,
     "claude-opus-5-5": 0.05,
+    "claude-sonnet-5-6": 0.05,
     "claude-sonnet-5-5": 0.05,
 }
 
