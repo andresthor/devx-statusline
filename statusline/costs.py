@@ -320,7 +320,13 @@ _cache_loaded = False
 
 
 def _disk_cache_path(projects_dir: Path) -> Path:
-    digest = hashlib.sha1(str(projects_dir).encode()).hexdigest()[:8]
+    # Cached rows hold computed costs, so a pricing change must miss.
+    rates = (
+        _BASE_PRICING, _FAST_PRICING, _CACHE_READ_MULTS, _FALLBACK_BASE,
+        _CACHE_READ_MULT, _CACHE_5M_MULT, _CACHE_1H_MULT,
+        _US_RESIDENCY_MULT, _RESIDENCY_ELIGIBLE,
+    )
+    digest = hashlib.sha1(f"{projects_dir}{rates}".encode()).hexdigest()[:8]
     return Path(tempfile.gettempdir()) / f"devx-statusline-costs-{digest}.json"
 
 
